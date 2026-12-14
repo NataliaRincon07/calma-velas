@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- TÍTULO: es el nombre que aparece en la pestaña del navegador y en Google -->
+  <title>Calma · Velas artesanales</title>
+  <meta name="description" content="Velas artesanales de cera de soya con aromas suaves. Velas en frasco, decorativas y kits de regalo con envíos a toda Colombia.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       VITRINA WEB · Plantilla de catálogo con pedidos por WhatsApp
+
+       ANTES DE EMPEZAR:
+       1. Tu número de WhatsApp se cambia en js/main.js (arriba del todo).
+       2. Los colores se cambian en css/estilos.css (arriba del todo).
+       3. Las fotos están en la carpeta img/. Para cambiar una foto,
+          reemplaza el archivo por otro con el MISMO nombre
+          (producto-1.jpg, producto-2.jpg…).
+          Nombres en minúscula, sin tildes ni espacios.
+       4. Todo lo que dice "Tu Marca" o "Producto" es texto de ejemplo:
+          cámbialo por el tuyo.
+       ========================================================= -->
+
+  <!-- ================= ENCABEZADO ================= -->
+  <header class="encabezado">
+    <div class="contenedor">
+      <a href="#inicio" class="logo">
+        <img src="img/logo.svg" alt="">
+        <span>Calma</span>
+      </a>
+      <button class="menu-boton" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <ul class="menu">
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#encargo">Por encargo</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= INICIO ================= -->
+    <section class="inicio" id="inicio">
+      <div class="contenedor">
+        <div>
+          <span class="etiqueta">Hechas a mano con cera de soya</span>
+          <!-- La palabra entre <em> y </em> sale resaltada en color -->
+          <h1>Velas que llenan tu casa de <em>calma</em></h1>
+          <p>Velas artesanales con aromas suaves para descansar, regalar o decorar. Elige tu favorita del catálogo o pide una con el aroma y el mensaje que quieras.</p>
+          <div class="botones">
+            <a href="#catalogo" class="boton">Ver catálogo</a>
+            <a href="#encargo" class="boton boton--borde">Pedir uno personalizado</a>
+          </div>
+        </div>
+        <div class="inicio__foto">
+          <!-- FOTO PRINCIPAL (mejor vertical o cuadrada) -->
+          <img src="img/foto-principal.jpg" alt="Velas encendidas sobre una mesa de madera">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VENTAJAS ================= -->
+    <div class="ventajas">
+      <ul class="contenedor">
+        <li>Cera de soya natural</li>
+        <li>Aromas suaves y duraderos</li>
+        <li>Envíos a toda Colombia</li>
+      </ul>
+    </div>
+
+    <!-- ================= CATÁLOGO ================= -->
+    <section id="catalogo">
+      <div class="contenedor">
+        <div class="titulo-seccion">
+          <span class="etiqueta">Catálogo</span>
+          <h2>Nuestras velas</h2>
+          <p>Cada vela se vierte a mano en pequeños lotes, con mecha de algodón y aceites esenciales.</p>
+        </div>
+
+        <!-- FILTROS: cada botón muestra una categoría.
+             El texto del botón puedes cambiarlo libremente.
+             El data-filtro debe ser IGUAL al data-categoria de los productos
+             (en minúscula, sin tildes ni espacios). -->
+        <div class="filtros">
+          <button class="filtro activo" data-filtro="todos">Todos</button>
+          <button class="filtro" data-filtro="frascos">En frasco</button>
+          <button class="filtro" data-filtro="decorativas">Decorativas</button>
+          <button class="filtro" data-filtro="regalos">Kits y regalos</button>
+        </div>
+
+        <!-- PRODUCTOS: cada <article> es un producto.
+             Para agregar uno nuevo, copia un <article> completo (de <article> a </article>)
+             y cambia la foto, el nombre, la descripción y el precio.
+             IMPORTANTE: el data-producto del botón "Lo quiero" es el nombre
+             que llega en el mensaje de WhatsApp. -->
+        <div class="catalogo">
+          <article class="producto" data-categoria="frascos">
+            <div class="producto__imagen"><img src="img/producto-1.jpg" alt="Vela Lavanda" loading="lazy"></div>
+            <div class="producto__info">
+              <h3>Vela Lavanda</h3>
+              <p>Aroma relajante para el cuarto o el baño. Frasco de vidrio reutilizable.</p>
+              <div class="producto__pie">
+                <span class="precio">$38.000<span class="medida">200 g</span></span>
+                <button class="boton boton-pedir" data-producto="Vela Lavanda">Lo quiero</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="producto" data-categoria="frascos">
+            <div class="producto__imagen"><img src="img/producto-2.jpg" alt="Vela Vainilla y Canela" loading="lazy"></div>
+            <div class="producto__info">
+              <h3>Vela Vainilla y Canela</h3>
+              <p>Cálida y dulce, perfecta para las tardes frías y la temporada navideña.</p>
+              <div class="producto__pie">
+                <span class="precio">$38.000<span class="medida">200 g</span></span>
+                <button class="boton boton-pedir" data-producto="Vela Vainilla y Canela">Lo quiero</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="producto" data-categoria="frascos">
+            <div class="producto__imagen"><img src="img/producto-3.jpg" alt="Vela Cítricos" loading="lazy"></div>
+            <div class="producto__info">
+              <h3>Vela Cítricos</h3>
+              <p>Naranja y limón para refrescar la cocina o el espacio de trabajo.</p>
+              <div class="producto__pie">
+                <span class="precio">$35.000<span class="medida">200 g</span></span>
+                <button class="boton boton-pedir" data-producto="Vela Cítricos">Lo quiero</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="producto" data-categoria="decorativas">
+            <div class="producto__imagen"><img src="img/producto-4.jpg" alt="Vela Pilar" loading="lazy"></div>
+            <div class="producto__info">
+              <h3>Vela Pilar</h3>
+              <p>Clásica y elegante. Sin aroma, ideal para mesas y centros de mesa.</p>
+              <div class="producto__pie">
+                <span class="precio">$30.000<span class="medida">10 cm</span></span>
+                <button class="boton boton-pedir" data-producto="Vela Pilar">Lo quiero</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="producto" data-categoria="decorativas">
+            <div class="producto__imagen"><img src="img/producto-5.jpg" alt="Vela Burbuja" loading="lazy"></div>
+            <div class="producto__info">
+              <h3>Vela Burbuja</h3>
+              <p>La favorita para decorar repisas y escritorios. Varios colores.</p>
+              <div class="producto__pie">
+                <span class="precio">$28.000<span class="medida">6 cm</span></span>
+                <button class="boton boton-pedir" data-producto="Vela Burbuja">Lo quiero</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="producto" data-categoria="decorativas">
+            <div class="producto__imagen"><img src="img/producto-6.jpg" alt="Vela en cuenco" loading="lazy"></div>
+            <div class="producto__info">
+              <h3>Vela en cuenco</h3>
+              <p>Vertida en un cuenco de cerámica hecho a mano. Aroma a eucalipto.</p>
+              <div class="producto__pie">
+                <span class="precio">$55.000<span class="medida">250 g</span></span>
+                <button class="boton boton-pedir" data-producto="Vela en cuenco">Lo quiero</button>
+              </div>
+            </div>
+          </article>
+          <article class="producto" data-categoria="regalos">
+            <div class="producto__imagen"><img src="img/producto-7.jpg" alt="Kit Calma" loading="lazy"></div>
+            <div class="producto__info">
+              <h3>Kit Calma</h3>
+              <p>Tres velas mini con aromas surtidos en una caja de regalo.</p>
+              <div class="producto__pie">
+                <span class="precio">$65.000<span class="medida">3 × 80 g</span></span>
+                <button class="boton boton-pedir" data-producto="Kit Calma">Lo quiero</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="producto" data-categoria="regalos">
+            <div class="producto__imagen"><img src="img/producto-8.jpg" alt="Caja Regalo Especial" loading="lazy"></div>
+            <div class="producto__info">
+              <h3>Caja Regalo Especial</h3>
+              <p>Vela grande, tarjeta escrita a mano y envoltura lista para entregar.</p>
+              <div class="producto__pie">
+                <span class="precio">$85.000<span class="medida">Incluye tarjeta</span></span>
+                <button class="boton boton-pedir" data-producto="Caja Regalo Especial">Lo quiero</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= POR ENCARGO ================= -->
+    <!-- Si no haces pedidos personalizados, puedes borrar esta sección completa
+         (de <section class="encargo"> a </section>) y el enlace "Por encargo" del menú. -->
+    <section class="encargo" id="encargo">
+      <div class="contenedor">
+        <div class="titulo-seccion">
+          <span class="etiqueta">Por encargo</span>
+          <h2>¿Un regalo o un evento especial? Lo creamos</h2>
+          <p>Recordatorios para bodas y baby showers, velas con tu aroma favorito o con un mensaje especial. Así funciona:</p>
+        </div>
+        <div class="pasos">
+          <div class="paso">
+            <h3>Cuéntanos tu idea</h3>
+            <p>Escríbenos para qué es, cuántas velas necesitas y qué aroma o colores te gustan.</p>
+          </div>
+          <div class="paso">
+            <h3>Recibe propuesta y precio</h3>
+            <p>Te enviamos una propuesta con envase, aroma, etiqueta y valor. Se separa con el 50 %.</p>
+          </div>
+          <div class="paso">
+            <h3>Lo hacemos y enviamos</h3>
+            <p>Vertemos tus velas, las dejamos curar y las enviamos bien empacadas, listas para regalar.</p>
+          </div>
+        </div>
+        <p class="nota">Tiempo de elaboración: <strong>1 a 2 semanas</strong>, según la cantidad.</p>
+      </div>
+    </section>
+
+    <!-- ================= CONTACTO ================= -->
+    <section class="contacto" id="contacto">
+      <div class="contenedor">
+        <div class="contacto__texto">
+          <span class="etiqueta">Contacto</span>
+          <h2>Encuentra tu aroma</h2>
+          <p>Cuéntanos qué necesitas y te respondemos por WhatsApp lo antes posible.</p>
+          <ul class="datos">
+            <li><span>📍</span> Zipaquirá, Cundinamarca</li>
+            <li><span>🕯️</span> Pedidos de lunes a sábado</li>
+            <li><span>🚚</span> Envíos a toda Colombia</li>
+          </ul>
+        </div>
+
+        <!-- Este formulario NO necesita configuración:
+             al enviarlo, abre WhatsApp con el mensaje ya escrito
+             para que el cliente solo le dé "Enviar". -->
+        <form class="formulario" id="formulario">
+          <label>Tu nombre
+            <input type="text" name="nombre" required>
+          </label>
+          <label>¿Qué te gustaría?
+            <select name="tipo" id="tipo">
+              <option>Una vela del catálogo</option>
+              <option>Una vela personalizada</option>
+              <option>Recordatorios para un evento</option>
+            </select>
+          </label>
+          <label>Cuéntanos un poco más
+            <textarea name="mensaje" placeholder="Aroma, cantidad, fecha del evento…"></textarea>
+          </label>
+          <button type="submit" class="boton">Enviar por WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= PIE DE PÁGINA ================= -->
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__marca">
+        <img src="img/logo.svg" alt="">
+        <p>© <span id="anio"></span> Calma · Velas artesanales</p>
+      </div>
+
+      <!-- Crédito de la plantilla. Puedes borrarlo si quieres
+           (de <a class="pie__credito" a </a>). -->
+      <a class="pie__credito" href="https://nataliarincon07.github.io/techagora/" target="_blank" rel="noopener">
+        <span class="pie__icono"><img src="img/techagora-icono.svg" alt="TECHAGORA"></span>
+        <span class="pie__texto">
+          <small>Ejemplo hecho con la plantilla Vitrina Web por</small>
+          <strong>TECHAGORA</strong>
+        </span>
+        <span class="pie__flecha">→</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Aviso pequeño que aparece al pedir -->
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+/* =========================================================
+   COLORES Y FUENTES (cámbialos aquí y cambia todo el sitio)
+   ========================================================= */
+:root {
+  --crema: #FBF7F2;
+  --crema-2: #F1E7DC;
+  --rosa: #E3C4B3;
+  --rosa-fuerte: #B5735A;
+  --salvia: #8E9775;
+  --salvia-osc: #5E6650;
+  --mostaza: #D9A86C;
+  --cafe: #3B302A;
+  --cafe-suave: #75685F;
+  --blanco: #FFFFFF;
+  --radio: 22px;
+  --sombra: 0 10px 30px rgba(74, 59, 53, 0.10);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Nunito", sans-serif;
+  color: var(--cafe);
+  background: var(--crema);
+  line-height: 1.6;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: "Fredoka", sans-serif; font-weight: 600; line-height: 1.2; }
+
+.contenedor { width: min(1100px, 92%); margin: 0 auto; }
+section { padding: 80px 0; }
+.titulo-seccion { text-align: center; margin-bottom: 44px; }
+.titulo-seccion h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); }
+.titulo-seccion p { color: var(--cafe-suave); max-width: 560px; margin: 10px auto 0; }
+.etiqueta {
+  display: inline-block;
+  font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--rosa-fuerte);
+  margin-bottom: 8px;
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-block;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 2px solid var(--cafe);
+  background: var(--cafe);
+  color: var(--blanco);
+  font: 700 1rem "Nunito", sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .2s, background .2s;
+}
+.boton:hover { transform: translateY(-2px); background: var(--rosa-fuerte); border-color: var(--rosa-fuerte); }
+.boton--borde { background: transparent; color: var(--cafe); }
+.boton--borde:hover { color: var(--blanco); }
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 248, 239, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--crema-2);
+}
+.encabezado .contenedor { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo img { width: 38px; height: 38px; }
+.logo span { font-family: "Fredoka", sans-serif; font-size: 1.6rem; font-weight: 600; }
+.menu { display: flex; gap: 28px; list-style: none; }
+.menu a { text-decoration: none; font-weight: 700; }
+.menu a:hover { color: var(--rosa-fuerte); }
+.menu-boton { display: none; background: none; border: none; font-size: 1.8rem; cursor: pointer; color: var(--cafe); }
+
+/* ---------- Inicio ---------- */
+.inicio { padding: 60px 0 80px; }
+.inicio .contenedor { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+.inicio h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 18px; }
+.inicio h1 em { font-style: normal; color: var(--rosa-fuerte); }
+.inicio p { font-size: 1.15rem; color: var(--cafe-suave); margin-bottom: 30px; max-width: 480px; }
+.inicio .botones { display: flex; gap: 14px; flex-wrap: wrap; }
+/* Foto principal: forma de arco */
+.inicio__foto img {
+  width: 100%;
+  aspect-ratio: 9 / 10;
+  object-fit: cover;              /* recorta la foto sin deformarla */
+  border-radius: 220px 220px 28px 28px;
+  border: 8px solid var(--blanco);
+  box-shadow: var(--sombra);
+}
+
+/* ---------- Ventajas ---------- */
+.ventajas { background: var(--cafe); color: var(--crema); padding: 26px 0; }
+.ventajas ul { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 14px; list-style: none; font-weight: 700; }
+.ventajas li::before { content: "✿ "; color: var(--mostaza); }
+
+/* ---------- Catálogo ---------- */
+.filtros { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+.filtro {
+  padding: 8px 20px; border-radius: 999px;
+  border: 2px solid var(--crema-2); background: var(--blanco);
+  font: 700 .95rem "Nunito", sans-serif; color: var(--cafe); cursor: pointer;
+}
+.filtro.activo, .filtro:hover { background: var(--salvia); border-color: var(--salvia); color: var(--blanco); }
+
+.catalogo { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px; }
+.producto {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: transform .25s;
+}
+.producto:hover { transform: translateY(-6px); }
+.producto.oculto { display: none; }
+/* Fotos del catálogo: todas cuadradas, sin importar el tamaño original */
+.producto__imagen { aspect-ratio: 1 / 1; overflow: hidden; background: var(--crema-2); }
+.producto__imagen img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.producto:hover .producto__imagen img { transform: scale(1.06); }
+.producto__info { padding: 20px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+.producto__info h3 { font-size: 1.3rem; }
+.producto__info p { color: var(--cafe-suave); font-size: .95rem; margin: 6px 0 14px; flex: 1; }
+.producto__pie { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.precio { font-family: "Fredoka", sans-serif; font-size: 1.25rem; color: var(--rosa-fuerte); }
+.medida { font-size: .8rem; color: var(--cafe-suave); display: block; font-family: "Nunito", sans-serif; }
+.producto .boton { padding: 9px 18px; font-size: .9rem; }
+
+/* ---------- Por encargo ---------- */
+.encargo { background: var(--blanco); }
+.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; counter-reset: paso; }
+.paso {
+  background: var(--crema);
+  border-radius: var(--radio);
+  padding: 34px 26px 28px;
+  text-align: center;
+  position: relative;
+}
+.paso::before {
+  counter-increment: paso;
+  content: counter(paso);
+  display: grid; place-items: center;
+  width: 52px; height: 52px; margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--mostaza);
+  font: 600 1.4rem "Fredoka", sans-serif;
+}
+.paso h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.paso p { color: var(--cafe-suave); font-size: .95rem; }
+.nota { text-align: center; margin-top: 30px; color: var(--cafe-suave); }
+.nota strong { color: var(--cafe); }
+
+/* ---------- Contacto ---------- */
+.contacto .contenedor { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: start; }
+.contacto__texto h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 14px; }
+.contacto__texto p { color: var(--cafe-suave); margin-bottom: 22px; }
+.datos { list-style: none; display: grid; gap: 12px; }
+.datos li { display: flex; gap: 12px; align-items: center; font-weight: 600; }
+.datos span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--crema-2); }
+.formulario {
+  background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra);
+  padding: 32px; display: grid; gap: 16px;
+}
+.formulario label { font-weight: 700; font-size: .95rem; display: grid; gap: 6px; }
+.formulario input, .formulario select, .formulario textarea {
+  font: inherit; color: var(--cafe);
+  padding: 12px 14px;
+  border: 2px solid var(--crema-2); border-radius: 12px;
+  background: var(--crema);
+}
+.formulario input:focus, .formulario select:focus, .formulario textarea:focus { outline: none; border-color: var(--salvia); }
+.formulario textarea { min-height: 110px; resize: vertical; }
+
+/* ---------- Pie de página ---------- */
+.pie { background: var(--cafe); color: var(--crema); padding: 34px 0; font-size: .9rem; }
+.pie .contenedor { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.pie__marca { display: flex; align-items: center; gap: 12px; }
+.pie__marca img { width: 32px; height: 32px; }
+
+/* Firma de TECHAGORA */
+.pie__credito {
+  display: flex; align-items: center; gap: 14px;
+  padding: 10px 20px 10px 10px;
+  border: 1px solid rgba(255, 248, 239, .25);
+  border-radius: 999px;
+  color: var(--crema); text-decoration: none;
+  transition: background .25s, border-color .25s;
+}
+.pie__credito:hover { background: rgba(255, 248, 239, .08); border-color: #7FD0E6; }
+.pie__icono {
+  display: grid; place-items: center; flex-shrink: 0;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--blanco);
+}
+.pie__icono img { width: 32px; height: 32px; object-fit: contain; }
+.pie__texto { display: grid; line-height: 1.3; }
+.pie__texto small { font-size: .75rem; opacity: .75; }
+.pie__texto strong { color: #7FD0E6; font-size: .95rem; letter-spacing: .02em; }
+.pie__flecha { color: #7FD0E6; font-size: 1.2rem; transition: transform .25s; }
+.pie__credito:hover .pie__flecha { transform: translateX(4px); }
+
+/* ---------- Aviso de demostración ---------- */
+.aviso {
+  position: fixed; left: 50%; bottom: 24px; z-index: 100;
+  transform: translate(-50%, 140%);
+  width: min(440px, 92%);
+  background: var(--cafe); color: var(--crema);
+  padding: 16px 20px; border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.25);
+  text-align: center; font-size: .95rem;
+  opacity: 0; visibility: hidden;
+  transition: transform .35s ease, opacity .35s, visibility .35s;
+}
+.aviso.visible { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+.aviso strong { color: var(--mostaza); }
+
+/* ---------- Celulares ---------- */
+@media (max-width: 800px) {
+  .menu-boton { display: block; }
+  .menu {
+    position: absolute; top: 72px; left: 0; right: 0;
+    flex-direction: column; gap: 0;
+    background: var(--crema); border-bottom: 1px solid var(--crema-2);
+    display: none;
+  }
+  .menu.abierto { display: flex; }
+  .menu a { display: block; padding: 14px 4%; }
+  .inicio .contenedor, .contacto .contenedor { grid-template-columns: 1fr; }
+  .inicio__foto { max-width: 340px; margin: 0 auto; order: -1; }
+  .pasos { grid-template-columns: 1fr; }
+  section { padding: 60px 0; }
+  .pie .contenedor { flex-direction: column; text-align: center; }
+}
